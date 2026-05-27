@@ -20,20 +20,29 @@ function getKnightMoves(startingPosition = []) {
 }
 
 function knightMoves(start, end) {
-  let queue = [[start]];
+  const queue = [[start]];
+  const visited = new Set();
+  visited.add(start.toString());
 
-  while (queue.length > 0) {
-    const path = queue.shift();
+  let i = 0;
+  while (i < queue.length) {
+    const path = queue[i++];
 
     const lastMove = path[path.length - 1];
 
     if (lastMove[0] === end[0] && lastMove[1] === end[1]) {
       return path;
     }
+
     const nextMoves = getKnightMoves(lastMove);
 
     nextMoves.forEach((position) => {
-      queue.push([...path, position]);
+      const key = position.toString();
+
+      if (!visited.has(key)) {
+        visited.add(key);
+        queue.push([...path, position]);
+      }
     });
   }
 }
